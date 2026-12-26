@@ -1,0 +1,27 @@
+@import '../../assets/css/variables.less';
+
+/**
+ * 管理端 · 职业管理
+ *
+ * 筛选行复用全局样式，表格用 components/Table。
+ */
+
+.oc-name {
+  font-weight: 500;
+}
+
+// 弹窗表单：一行放多个字段
+.occ-modal .oc-row {
+  display: flex;
+  gap: 14px;
+
+  .ant-form-item {
+    flex: 1 1 0;
+    min-width: 0;
+    margin-bottom: 16px;
+  }
+
+  &.two .ant-form-item:first-child {
+    flex: 2 1 0;
+  }
+}

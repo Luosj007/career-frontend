@@ -1,0 +1,84 @@
+@import '../../assets/css/variables.less';
+
+/**
+ * 管理端 · 关联管理
+ *
+ * 顶部是「下划线 Tab」（设计稿如此），和全局 .tab 的胶囊样式不是一套，
+ * 所以单独写 .ln-tabs，不去改公共类。
+ */
+
+.ln-tabs {
+  display: flex;
+  gap: 26px;
+  border-bottom: 1px solid @line;
+  margin-bottom: 18px;
+
+  button {
+    position: relative;
+    padding: 0 0 11px;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 14px;
+    color: @ink-3;
+    cursor: pointer;
+    transition: color 0.15s;
+
+    b {
+      font-weight: 400;
+      color: @ink-3;
+      margin-left: 7px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    &:hover {
+      color: @ink-2;
+    }
+
+    // 选中：文字加深 + 底部 2px 主色线，线压在容器边框上
+    &.on {
+      color: @ink;
+      font-weight: 600;
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 2px;
+        border-radius: 2px;
+        background: @primary;
+      }
+    }
+  }
+}
+
+// 表格：两端名称加重，数值用等宽数字对齐
+.ln-name {
+  font-weight: 500;
+}
+
+.ln-num {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+// 弹窗表单：一行放多个字段时平分宽度
+.ln-modal .ln-row {
+  display: flex;
+  gap: 14px;
+
+  .ant-form-item {
+    flex: 1 1 0;
+    min-width: 0;
+    margin-bottom: 16px;
+  }
+}
+
+.ln-hint {
+  font-size: 11.5px;
+  color: @ink-3;
+  line-height: 1.6;
+  margin-top: -6px;
+}

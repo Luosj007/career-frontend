@@ -1,0 +1,356 @@
+@import '../assets/css/variables.less';
+
+// 登录页暂时冻结在当前「雾青 + 冷浅灰」配色，不跟随主界面的暖纸改版
+@bg: #f5f5f5;
+@primary: #3d7a8c;
+@primary-hover: #336b7c;
+@ink: #2b2f36;
+@ink-2: #5f6872;
+@ink-3: #8c939d;
+@input-border: #cdd3db;
+@input-border-hover: #b9c2cc;
+@focus-ring: rgba(61, 122, 140, 0.15);
+
+// ============================================================
+// 登录页：整屏两栏
+//   左：整幅深色视觉图（无图时用深青网格兜底）
+//   右：浅灰底登录表单，垂直居中
+// ============================================================
+.login-page {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+// ---------- 左侧视觉区 ----------
+.login-visual {
+  position: relative;
+  flex: 0 0 57%;
+  max-width: 57%;
+  overflow: hidden;
+  // 没放图片时的兜底：雾青深色径向渐变
+  background: radial-gradient(circle at 30% 36%, #3d7a8c 0%, #2b5d6d 46%, #1d3f49 100%);
+
+  // 图片来自 src/assets/images/login-bg.png，由 vite 打包后带 hash
+  .login-visual-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    // 原图横版、左区竖版，向右偏一点让画面主体留在可视范围内
+    object-position: 60% center;
+    display: block;
+  }
+
+  // 压暗层：顶部保证左上角 logo 可读，底部压住画面收边
+  .login-visual-mask {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.34) 0%,
+        rgba(0, 0, 0, 0.06) 24%,
+        transparent 62%,
+        rgba(0, 0, 0, 0.24) 100%
+      ),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0%, transparent 38%);
+    pointer-events: none;
+  }
+
+  // 有真图时，把纯 CSS 的几何装饰全部关掉，避免叠在照片上显脏
+  &.has-img {
+    .login-visual-grid,
+    .login-visual-streaks,
+    .login-visual-core,
+    .login-visual-ring,
+    .login-visual-dots {
+      display: none;
+    }
+  }
+
+  // 细网格，只在中部可见，模拟科技感
+  .login-visual-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(120, 220, 235, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(120, 220, 235, 0.07) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(circle at 40% 42%, #000 26%, transparent 76%);
+    mask-image: radial-gradient(circle at 40% 42%, #000 26%, transparent 76%);
+  }
+
+  // 核心光球 + 三圈光环 + 星点，模拟参考图的科技感结构
+  .login-visual-core {
+    position: absolute;
+    left: 40%;
+    top: 44%;
+    width: 360px;
+    height: 360px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(200, 252, 255, 0.55) 0%,
+      rgba(95, 215, 240, 0.26) 22%,
+      rgba(40, 140, 170, 0.07) 48%,
+      transparent 68%
+    );
+    filter: blur(1.5px);
+    pointer-events: none;
+  }
+
+  // 斜向数据流肌理，让左侧不至于太空
+  .login-visual-streaks {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      116deg,
+      transparent 0,
+      transparent 58px,
+      rgba(130, 225, 245, 0.055) 58px,
+      rgba(130, 225, 245, 0.055) 59px
+    );
+    -webkit-mask-image: linear-gradient(to right, #000 0%, transparent 78%);
+    mask-image: linear-gradient(to right, #000 0%, transparent 78%);
+    pointer-events: none;
+  }
+
+  .login-visual-ring {
+    position: absolute;
+    left: 40%;
+    top: 44%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1px solid rgba(120, 220, 240, 0.22);
+    pointer-events: none;
+  }
+
+  .login-visual-ring-1 {
+    width: 480px;
+    height: 480px;
+  }
+
+  .login-visual-ring-2 {
+    width: 640px;
+    height: 640px;
+    border-color: rgba(120, 220, 240, 0.13);
+  }
+
+  .login-visual-ring-3 {
+    width: 820px;
+    height: 820px;
+    border-color: rgba(120, 220, 240, 0.07);
+  }
+
+  .login-visual-dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(170, 245, 255, 0.5) 1px, transparent 1.6px);
+    background-size: 78px 78px;
+    background-position: 14px 20px;
+    -webkit-mask-image: radial-gradient(circle at 40% 44%, #000 16%, transparent 66%);
+    mask-image: radial-gradient(circle at 40% 44%, #000 16%, transparent 66%);
+    pointer-events: none;
+  }
+
+  // 左上角品牌标识
+  .login-logo {
+    position: absolute;
+    top: 34px;
+    left: 40px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+
+    .login-logo-mark {
+      width: 32px;
+      height: 32px;
+      flex: none;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .login-logo-text {
+      .login-logo-name {
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 5px;
+        line-height: 1;
+      }
+
+      .login-logo-en {
+        margin-top: 4px;
+        font-size: 8px;
+        letter-spacing: 2.6px;
+        color: rgba(255, 255, 255, 0.55);
+      }
+    }
+  }
+}
+
+// ---------- 右侧表单区 ----------
+.login-panel {
+  position: relative;
+  flex: 0 0 43%;
+  max-width: 43%;
+  background: @bg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 40px;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 448px;
+
+  .login-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+    color: @ink;
+    letter-spacing: 2px;
+  }
+
+  .login-subtitle {
+    text-align: center;
+    font-size: 15px;
+    color: @ink-2;
+    margin: 12px 0 46px;
+  }
+}
+
+// 单个字段：灰标签 + 白底矩形输入框
+.login-field {
+  margin-bottom: 26px;
+
+  .login-label {
+    display: block;
+    font-size: 14px;
+    color: @ink-2;
+    margin-bottom: 9px;
+    letter-spacing: 0.3px;
+  }
+
+  .ant-form-item {
+    margin-bottom: 0;
+  }
+
+  // 输入框本体：白底 + 浅灰边框 + 小圆角
+  .ant-input,
+  .ant-input-affix-wrapper {
+    height: 42px;
+    border: 1px solid @input-border;
+    border-radius: 6px;
+    background: #fff;
+    padding: 0 14px;
+    font-size: 15px;
+    color: @ink;
+    box-shadow: none;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+
+  // Password 的外层包裹里，内层 input 不能再画一层边框
+  .ant-input-affix-wrapper .ant-input {
+    height: auto;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    font-size: 15px;
+
+    &:hover,
+    &:focus {
+      border: none;
+      box-shadow: none;
+    }
+  }
+
+  // 眼睛图标区域不要被 padding 挤歪
+  .ant-input-affix-wrapper .ant-input-suffix {
+    margin-inline-start: 8px;
+    color: @ink-3;
+  }
+
+  .ant-input:hover,
+  .ant-input-affix-wrapper:hover {
+    border-color: @input-border-hover;
+  }
+
+  .ant-input:focus,
+  .ant-input-focused,
+  .ant-input-affix-wrapper-focused {
+    border-color: @primary;
+    box-shadow: 0 0 0 3px @focus-ring;
+  }
+
+  // 干掉 Chrome 自动填充的浅蓝底（它不走 background，只能用超大的 inset 阴影盖掉）
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
+    box-shadow: 0 0 0 1000px #fff inset !important;
+    -webkit-text-fill-color: @ink !important;
+    caret-color: @ink;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  .ant-form-item-explain-error {
+    font-size: 12.5px;
+    padding-top: 6px;
+  }
+}
+
+// 记住密码
+.login-options {
+  display: flex;
+  align-items: center;
+  margin: 2px 0 26px;
+
+  .login-isRemember {
+    font-size: 14px;
+    color: @ink-2;
+
+    .ant-checkbox + span {
+      padding-inline-start: 8px;
+    }
+  }
+}
+
+// 登录按钮：主色与 hover 由全局 ConfigProvider 主题统一提供
+.login-submit {
+  height: 42px;
+  border-radius: 6px;
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+// ---------- 窄屏：隐藏视觉区，表单占满 ----------
+@media (max-width: 980px) {
+  .login-page {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .login-visual {
+    display: none;
+  }
+
+  .login-panel {
+    flex: 1;
+    max-width: none;
+    padding: 60px 24px 80px;
+  }
+
+  .login-form {
+    margin-top: 0;
+  }
+}

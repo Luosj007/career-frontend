@@ -1,0 +1,18 @@
+@import '../../assets/css/variables.less';
+
+/**
+ * 管理端 · 审核日志
+ *
+ * 筛选行复用全局 .filters / .f-search，表格用 components/Table，
+ * 这里只把单号与时间压成弱化色，和审核队列的编号列保持同一套观感。
+ */
+
+.lg-id,
+.lg-time {
+  color: @ink-3;
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-time {
+  font-size: 12.5px;
+}

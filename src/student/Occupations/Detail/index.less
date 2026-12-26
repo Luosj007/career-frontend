@@ -1,0 +1,119 @@
+@import '../../../assets/css/variables.less';
+
+/**
+ * 学生端 · 职业详情
+ *
+ * 布局：左栏自适应 + 右栏固定 340。
+ * hero / nums / kv / note / tag 都用全局样式，这里只写两栏布局、
+ * 技能行和右侧专业标签。
+ */
+
+.od-layout {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.od-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.od-side {
+  width: 340px;
+  flex: none;
+}
+
+// hero 里的简介：限制行宽，别和右侧数字顶在一起
+.od-desc {
+  font-size: 13px;
+  color: @ink-2;
+  margin: 15px 0 0;
+  line-height: 1.8;
+  max-width: 430px;
+}
+
+// ---------- 所需技能 ----------
+.od-skills {
+  margin-top: 16px;
+}
+
+.od-grp {
+  font-size: 12px;
+  font-weight: 500;
+  margin: 16px 0 2px;
+
+  // 第一组贴着卡片标题，不要再顶出 16
+  &:first-of-type {
+    margin-top: 4px;
+  }
+
+  &.req {
+    color: @success;
+  }
+
+  &.bonus {
+    color: @lv3-ink;
+  }
+}
+
+.od-skill {
+  display: flex;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid @line;
+
+  &:last-of-type {
+    border-bottom: none;
+  }
+
+  .nm {
+    width: 210px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+}
+
+.od-star {
+  margin-left: auto;
+  font-size: 12px;
+  color: @warning-dot;
+  letter-spacing: 2px;
+
+  // 空星：用浅灰填充，不换字符，保证五颗星等宽对齐
+  i {
+    color: @ink-4;
+    font-style: normal;
+  }
+}
+
+.od-foot {
+  font-size: 12px;
+  color: @ink-3;
+  margin-top: 16px;
+  line-height: 1.7;
+  padding-top: 14px;
+  border-top: 1px solid @line;
+}
+
+// ---------- 右侧：可进入该职业的专业 ----------
+.od-majors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.od-major-tag {
+  padding: 5px 11px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.od-note {
+  margin-top: 16px;
+}

@@ -1,0 +1,33 @@
+@import '../../assets/css/variables.less';
+
+/**
+ * 管理端 · 审核队列
+ *
+ * 状态筛选条用全局 .tabbar / .tab，表格用 components/Table，
+ * 这里只补编号与时间两列的弱化样式、批量选中的行高亮。
+ */
+
+.rev-id {
+  color: @ink-3;
+  font-variant-numeric: tabular-nums;
+}
+
+.rev-time {
+  color: @ink-3;
+  font-size: 12.5px;
+}
+
+// 批量选中：整行浅青，和「全选」按钮配合
+.tbl-r.rev-on {
+  background: @primary-soft;
+
+  &:hover {
+    background: @primary-soft-2;
+  }
+}
+
+// 页头两个按钮的禁用态（全局 .btn 没覆盖 disabled）
+.phead-r .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

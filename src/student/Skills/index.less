@@ -1,0 +1,70 @@
+@import '../../assets/css/variables.less';
+
+/**
+ * 技能库
+ *
+ * 骨架（.phead / .card / .grid3 / .field / .tag / .grp）都在 global.less 里，
+ * 这里只放「搜索框 + 左分类栏 + 右卡片区」这套左右布局。
+ */
+
+// 搜索框：和职业库同款，窄屏自动收缩
+.sk-search {
+  width: 400px;
+  max-width: 100%;
+  height: 34px;
+  margin-bottom: 12px;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  transition: box-shadow 0.15s;
+
+  &::placeholder {
+    color: @ink-3;
+  }
+
+  &:focus {
+    box-shadow:
+      inset 0 0 0 1px @primary,
+      0 0 0 3px @focus-ring;
+  }
+}
+
+// ---------- 左右布局 ----------
+.sk-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+// ---------- 右侧卡片区 ----------
+.sk-main {
+  flex: 1;
+  min-width: 0;
+}
+
+// 9 张卡 = 3 行，为了让 1366×768 这种低分辨率也能一屏放下，
+// 卡片间距和内边距比全局默认略紧（只在本页生效，不影响专业库/首页）
+.sk-main .grid3 {
+  gap: 12px;
+}
+
+.sk-main .scard {
+  padding: 16px;
+}
+
+// 换筛选条件时的重新请求：旧卡片压淡的规则已提到全局（.grid3.is-busy），
+// 技能库与专业库共用
+
+.card.sk-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 20px;
+}
+
+// 窄屏：分类栏变成上方 chips 行（样式在 CategoryNav 组件内部），卡片两列
+@media (max-width: 1100px) {
+  .sk-body {
+    display: block;
+  }
+}

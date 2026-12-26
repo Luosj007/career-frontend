@@ -1,0 +1,119 @@
+@import '../../assets/css/variables.less';
+
+/**
+ * 账本式表格：暖纸纸页 + 深青顶线 + 暖米表头，不使用浮起阴影。
+ *
+ * 每行外面包一层 .tbl-item：分隔线挂在这一层，行内结构改动不会把边框位置顶歪。
+ */
+
+.tbl {
+  background: @paper-surface;
+  border: 1px solid @paper-line;
+  border-top: 2px solid #2e5b65;
+  border-radius: 10px;
+  overflow: hidden;
+
+  // 卡片内标题（如「最近提交」），有它时表头紧贴在下面
+  &-title {
+    padding: 16px 18px 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: @ink;
+  }
+
+  &-h {
+    display: flex;
+    align-items: center;
+    padding: 11px 18px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    color: @ink-3;
+    border-bottom: 1px solid @paper-line;
+    background: @paper-soft;
+
+    > * {
+      min-width: 0;
+    }
+  }
+
+  &-item {
+    border-bottom: 1px solid @line;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &-r {
+    display: flex;
+    align-items: center;
+    min-height: 49px;
+    padding: 14px 18px;
+    font-size: 13px;
+    transition: background 0.12s;
+
+    &:hover {
+      background: #f9f6ee;
+    }
+
+    > * {
+      min-width: 0;
+    }
+  }
+
+  // 加载态 / 空态
+  &-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+  }
+}
+
+// 单元格内容超长时省略；由列自己的 className 决定要不要用
+.cell-nowrap {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// 首次加载的骨架行：固定与真实行同高，内部灰条垂直居中，数据回来时不推动页面高度
+.tbl-r.is-skel {
+  height: 49px;
+  padding-top: 0;
+  padding-bottom: 0;
+  pointer-events: none;
+
+  > div {
+    display: flex;
+    align-items: center;
+  }
+
+  .skel {
+    display: block;
+  }
+
+  &:hover {
+    background: transparent;
+  }
+}
+
+// 换筛选条件后的重新请求：旧行整体压淡，不闪骨架、页面高度不动
+.tbl-busy {
+  opacity: 0.45;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+// 表格里可点的文字（如职业名）
+.tbl-link {
+  font-weight: 500;
+  color: @ink;
+  cursor: pointer;
+  transition: color 0.15s;
+
+  &:hover {
+    color: @primary;
+  }
+}

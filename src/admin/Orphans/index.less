@@ -1,0 +1,55 @@
+@import '../../assets/css/variables.less';
+
+/**
+ * 管理端 · 未关联职业
+ *
+ * 提示条 .note / 卡片 .card / 三列 .grid3 都用全局样式，
+ * 这里只补表格单元格和弹窗的细节。
+ */
+
+.op-note {
+  margin-bottom: 18px;
+}
+
+.op-name {
+  font-weight: 500;
+}
+
+.op-muted {
+  color: @ink-3;
+}
+
+.op-time {
+  color: @ink-3;
+  font-size: 12.5px;
+}
+
+// 底部三张说明卡：短列表，用「·」起头，不引默认圆点
+.op-guide {
+  margin-top: 16px;
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 12.5px;
+    color: @ink-2;
+    line-height: 2;
+  }
+
+  li::before {
+    content: '· ';
+  }
+}
+
+// 补关联弹窗：相关度 + 来源同一行
+.op-modal .op-row {
+  display: flex;
+  gap: 14px;
+
+  .ant-form-item {
+    flex: 1 1 0;
+    min-width: 0;
+    margin-bottom: 16px;
+  }
+}

@@ -1,0 +1,44 @@
+@import '../../assets/css/variables.less';
+
+/**
+ * 骨架块
+ *
+ * 颜色用 @bg-soft，比卡片白底深一档又不抢眼；
+ * 微光是一条线性渐变扫过去，比整体呼吸动画更安静。
+ */
+
+.skel {
+  display: inline-block;
+  vertical-align: middle;
+  flex: none;
+  background: @bg-soft;
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.72) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    animation: skel-sweep 1.25s ease-in-out infinite;
+  }
+}
+
+@keyframes skel-sweep {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+// 系统开了「减少动态效果」就不扫光，只留静态灰块
+@media (prefers-reduced-motion: reduce) {
+  .skel::after {
+    animation: none;
+  }
+}

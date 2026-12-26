@@ -1,0 +1,168 @@
+@import '../../assets/css/variables.less';
+
+/**
+ * 技能卡
+ *
+ * 外层复用全局 .card（白底 / 圆角 16 / 极淡阴影），这里管内部结构。
+ *
+ * 色系只在本组件内定义，不进 variables.less —— 它是装饰性分类色，
+ * 不是全站语义色（语义色是 danger/success/四档匹配那些）。
+ */
+
+.scard {
+  // 内边距沿用全局 .card 的 20px（早先这里写过 17/18/15，
+  // 因为 CSS 打包顺序被 .card 覆盖、实际从未生效，故删除避免误读）
+
+  // ---------- 顶部：首字母色块 + 名称/说明 ----------
+  &-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+  }
+
+  &-mark {
+    width: 36px;
+    height: 36px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--tone-bg);
+    color: var(--tone-ink);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  &-hd {
+    flex: 1;
+    min-width: 0;
+    padding-top: 1px;
+  }
+
+  &-name {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    color: @ink;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // 第二行：有别名显示别名，没有则显示技能说明
+  // 固定占两行高度——别名往往只有几个字，允许塌成一行会让同一行的卡片底部错位
+  &-sub {
+    margin-top: 3px;
+    min-height: 36px;
+    font-size: 11.5px;
+    line-height: 1.56;
+    color: @ink-3;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  // ---------- 底部：分类 + 被引用次数 ----------
+  &-foot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 13px;
+    padding-top: 11px;
+    border-top: 1px solid @line;
+  }
+
+  &-cat {
+    flex: none;
+    padding: 2.5px 8px;
+    border-radius: @radius-tag;
+    background: var(--tone-bg);
+    color: var(--tone-ink);
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  &-count {
+    margin-left: auto;
+    font-size: 11.5px;
+    color: @ink-3;
+    white-space: nowrap;
+
+    b {
+      font-size: 13px;
+      font-weight: 600;
+      color: @ink-2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    // 没有被任何职业要求时再淡一档，避免和正常数据混在一起
+    &.zero {
+      color: @ink-4;
+    }
+  }
+}
+
+// ---------- 加载骨架 ----------
+// 结构复用真卡，只把文字换成灰条；尺寸刻意对齐，数据回来时卡片高度不跳
+.scard.is-sk {
+  // 说明区真卡是 -webkit-box 两行截断，骨架里换成普通块才好堆两条
+  .scard-sub {
+    display: block;
+    min-height: 36px;
+  }
+
+  .scard-sub .skel {
+    display: block;
+
+    & + .skel {
+      margin-top: 6px;
+    }
+  }
+
+  // 底部数字条靠右，和真卡里的「9 个职业要求」同位置
+  .sk-count {
+    margin-left: auto;
+  }
+}
+
+// ---------- 分类色系：同族分类共用一色 ----------
+// 用法：色块和分类标签挂同一个 is-tN 类，只靠 CSS 变量换色
+.scard {
+  .is-t0 {
+    --tone-bg: #eceef1;
+    --tone-ink: #5f6872;
+  }
+
+  // 编程语言 / 后端技术：雾蓝
+  .is-t1 {
+    --tone-bg: #e8f1f6;
+    --tone-ink: #35657d;
+  }
+
+  // 前端技术 / 运维与云 / 工具与协作：灰绿
+  .is-t2 {
+    --tone-bg: #edf5f1;
+    --tone-ink: #3c725c;
+  }
+
+  // 数据与算法 / 数据库：灰紫
+  .is-t3 {
+    --tone-bg: #f2f0f8;
+    --tone-ink: #5e5088;
+  }
+
+  // 软技能：琥珀
+  .is-t4 {
+    --tone-bg: #fbf4e7;
+    --tone-ink: #8a5a16;
+  }
+
+  // 测试 / 安全：豆沙红
+  .is-t5 {
+    --tone-bg: #faeeee;
+    --tone-ink: #9b3b3b;
+  }
+}

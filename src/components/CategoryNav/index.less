@@ -1,0 +1,203 @@
+@import '../../assets/css/variables.less';
+
+/**
+ * 分类导航
+ *
+ * 白卡容器 + 一列选项。选中项用「浅青底 + 深青字 + 左侧竖标」三重强调，
+ * 不靠边框，视觉上比单纯的文字加深更容易扫到。
+ */
+
+.cat-nav {
+  width: 196px;
+  flex: none;
+  padding: 13px 8px 10px;
+  background: @paper-surface;
+  border: 1px solid @paper-line;
+  // 和右侧卡片同圆角，并排时边缘观感一致
+  border-radius: @radius-card;
+  box-shadow: none;
+  position: sticky;
+  top: 0;
+}
+
+// ---------- 标题行 ----------
+// 负边距让分割线通到卡片两边，标题因此读起来像「栏目标签」而不是普通文字
+.cat-nav-hd {
+  margin: 0 -8px 8px;
+  padding: 0 18px 10px;
+  border-bottom: 1px solid @line;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  color: @ink-3;
+}
+
+.cat-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+// ---------- 选项 ----------
+.cat-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border: none;
+  border-radius: @radius-btn;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  color: @ink-2;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.14s,
+    color 0.14s;
+
+  &:hover {
+    background: @paper-soft;
+    color: @ink;
+  }
+
+  &:focus-visible {
+    outline: 2px solid @primary;
+    outline-offset: -2px;
+  }
+
+  // 选中：浅底 + 同色文字，左侧一道短竖标指出当前位置
+  &.on {
+    background: @primary-soft;
+    color: @primary-ink;
+    font-weight: 600;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 3px;
+      height: 14px;
+      border-radius: 0 2px 2px 0;
+      background: @primary;
+      transform: translateY(-50%);
+    }
+  }
+
+  // 分类带装饰色时（tone 来自 constant.ts 的 SKILL_CATEGORY_TONE），
+  // 选中态整体换成该色，和右侧卡片的色块 / 分类标签对上
+  &.on.tone-1 {
+    background: #e8f1f6;
+    color: #35657d;
+
+    &::before {
+      background: #35657d;
+    }
+  }
+
+  &.on.tone-2 {
+    background: #edf5f1;
+    color: #3c725c;
+
+    &::before {
+      background: #3c725c;
+    }
+  }
+
+  &.on.tone-3 {
+    background: #f2f0f8;
+    color: #5e5088;
+
+    &::before {
+      background: #5e5088;
+    }
+  }
+
+  &.on.tone-4 {
+    background: #fbf4e7;
+    color: #8a5a16;
+
+    &::before {
+      background: #8a5a16;
+    }
+  }
+
+  &.on.tone-5 {
+    background: #faeeee;
+    color: #9b3b3b;
+
+    &::before {
+      background: #9b3b3b;
+    }
+  }
+}
+
+.cat-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cat-num {
+  margin-left: auto;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: @ink-4;
+  transition: color 0.14s;
+}
+
+// ---------- 骨架行 ----------
+// 高度沿用 34px 的选项行，加载完成时这一栏不会抽长或缩短
+.cat-item.is-ph {
+  cursor: default;
+  pointer-events: none;
+
+  &:hover {
+    background: transparent;
+  }
+}
+
+// 数字跟随文字色：选中态可能是雾蓝 / 灰绿 / 灰紫 / 琥珀 / 豆沙，写死 @primary 会撞色
+.cat-item.on .cat-num {
+  color: inherit;
+}
+
+// ---------- 窄屏：收成一排可横滚的 chips ----------
+@media (max-width: 1100px) {
+  .cat-nav {
+    width: auto;
+    padding: 9px;
+    margin-bottom: 14px;
+    position: static;
+  }
+
+  .cat-nav-hd {
+    display: none;
+  }
+
+  .cat-nav-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .cat-item {
+    width: auto;
+    height: 30px;
+    padding: 0 10px;
+    background: @paper-soft;
+
+    &.on::before {
+      display: none;
+    }
+  }
+
+  .cat-num {
+    font-size: 11.5px;
+  }
+}

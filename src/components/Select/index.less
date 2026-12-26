@@ -1,0 +1,187 @@
+@import '../../assets/css/variables.less';
+
+/**
+ * 统一下拉选择器
+ *
+ * 视觉约定：白底 + 1px 内描边，34px 高，圆角 9 —— 与全站 .field 输入框同高同形。
+ * 打开时描边变主色并加 3px 淡蓝聚焦环，弹层圆角 12、柔和长阴影。
+ */
+
+.sel {
+  position: relative;
+  display: inline-flex;
+}
+
+// ---------- 触发器 ----------
+.sel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 34px;
+  min-width: 92px;
+  padding: 0 12px;
+  border: none;
+  border-radius: @radius-btn;
+  background: @paper-control;
+  box-shadow: inset 0 0 0 1px @paper-control-border;
+  font-family: inherit;
+  font-size: 13px;
+  color: @ink;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition:
+    color 0.15s,
+    box-shadow 0.15s;
+
+  &:hover {
+    color: @ink;
+    box-shadow: inset 0 0 0 1px @paper-control-hover;
+  }
+
+  // 打开态：主色描边 + 聚焦环，明确告诉用户操作在哪
+  &.is-open {
+    color: @ink;
+    box-shadow:
+      inset 0 0 0 1px @primary,
+      0 0 0 3px @focus-ring;
+  }
+}
+
+.sel-label {
+  line-height: 1;
+}
+
+.sel-caret {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.45;
+  transition:
+    transform 0.18s,
+    opacity 0.15s;
+
+  .sel-btn:hover & {
+    opacity: 0.75;
+  }
+
+  .sel-btn.is-open & {
+    opacity: 1;
+    transform: rotate(180deg);
+  }
+}
+
+// ---------- 弹层 ----------
+.sel-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 100%;
+  max-height: 336px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 5px;
+  border-radius: 10px;
+  background: @paper-surface;
+  box-shadow: @shadow-drop;
+  z-index: 40;
+  animation: sel-in 0.14s ease-out;
+
+  &.up {
+    top: auto;
+    bottom: calc(100% + 6px);
+    animation-name: sel-in-up;
+  }
+}
+
+@keyframes sel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sel-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ---------- 选项 ----------
+.sel-opt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 9px;
+  border-radius: 7px;
+  font-size: 13px;
+  color: @ink-2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.12s,
+    color 0.12s;
+
+  &:hover {
+    background: @bg-soft;
+    color: @ink;
+  }
+
+  &.on {
+    background: @primary-soft;
+    color: @primary-ink;
+    font-weight: 500;
+  }
+}
+
+// 勾：未选中时占位不显示，保证每行文字左边对齐
+.sel-tick {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  fill: none;
+  stroke: @primary;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+
+  .sel-opt.on & {
+    opacity: 1;
+  }
+}
+
+.sel-opt-label {
+  flex: none;
+}
+
+.sel-opt-extra {
+  margin-left: auto;
+  padding-left: 14px;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: @ink-3;
+
+  .sel-opt.on & {
+    color: @primary-ink;
+    opacity: 0.7;
+  }
+}

@@ -1,0 +1,98 @@
+@import '../../assets/css/variables.less';
+
+/**
+ * 我的提交
+ *
+ * 表格是 components/Table，状态筛选条用全局 .tabbar / .tab，
+ * 这里只管：时间列 + 详情抽屉。
+ */
+
+// ============================================================
+// 一、表格
+// ============================================================
+// 表格骨架、列宽、加载/空态由 components/Table 负责，这里只补本页特有的两点。
+
+// 时间列压一档，让「类型 / 内容」更突出
+.sub-time {
+  color: @ink-3;
+  font-size: 12.5px;
+}
+
+// ============================================================
+// 二、详情抽屉
+// ============================================================
+.sub-drawer-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.sub-detail-hd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.sub-detail-time {
+  margin-left: auto;
+  font-size: 12px;
+  color: @ink-3;
+}
+
+.sub-detail-sec {
+  margin: 20px 0 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: @ink-3;
+
+  i {
+    font-style: normal;
+    font-weight: 400;
+    margin-left: 8px;
+  }
+}
+
+.sub-kv-row {
+  display: flex;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid @line;
+  font-size: 13px;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  span {
+    width: 76px;
+    flex: none;
+    color: @ink-3;
+    font-size: 12.5px;
+  }
+
+  b {
+    font-weight: 500;
+    color: @ink;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+}
+
+.sub-detail-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.75;
+  color: @ink-2;
+  white-space: pre-wrap;
+}
+
+.sub-reject-box {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: @danger-bg;
+  color: @danger;
+  font-size: 12.5px;
+  line-height: 1.7;
+}

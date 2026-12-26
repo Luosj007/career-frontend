@@ -1,0 +1,106 @@
+@import '../../../assets/css/variables.less';
+
+/**
+ * 管理端 · 审核详情
+ *
+ * 上方字段表用 components/Table，下方是「提交依据 + 操作」和「通过后的影响」两栏。
+ */
+
+// 字段名压一档，让右边的值更突出
+.rd-k {
+  color: @ink-2;
+}
+
+.rd-grid {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.rd-main {
+  flex: 1.4;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.rd-side {
+  flex: 1;
+  min-width: 0;
+}
+
+.rd-reason {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.85;
+  color: @ink-2;
+  white-space: pre-wrap;
+}
+
+// 小标题 + 括号里的灰色说明
+.rd-lab {
+  display: block;
+  margin: 20px 0 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: @ink-2;
+
+  i {
+    margin-left: 4px;
+    font-style: normal;
+    font-weight: 400;
+    color: @ink-3;
+  }
+}
+
+.rd-textarea {
+  width: 100%;
+  height: 78px;
+  border: none;
+  outline: none;
+  resize: vertical;
+  font-family: inherit;
+  line-height: 1.65;
+
+  &::placeholder {
+    color: @ink-3;
+  }
+
+  &:focus {
+    box-shadow: inset 0 0 0 1px @primary;
+  }
+}
+
+// 两个按钮贴底右对齐，和右侧卡片的底部大致齐平
+.rd-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.rd-reject-box {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: @danger-bg;
+  color: @danger;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+// 提示条（.note 基础样式在 global.less，这里只补本页需要的上间距）
+.rd-side .note {
+  margin-top: 16px;
+}
+
+@media (max-width: 1100px) {
+  .rd-grid {
+    display: block;
+
+    .rd-side {
+      margin-top: 16px;
+    }
+  }
+}

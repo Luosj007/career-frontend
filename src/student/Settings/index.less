@@ -1,0 +1,432 @@
+@import '../../assets/css/variables.less';
+
+// ============================================================
+// 个人设置：左资料卡 + 右设置主卡，充分利用内容区宽度
+// ============================================================
+.set-layout {
+  display: grid;
+  grid-template-columns: 276px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+// ---------- 左栏：个人资料卡 ----------
+.card.set-profile {
+  padding: 0;
+  overflow: hidden;
+}
+
+.set-profile-banner {
+  position: relative;
+  height: 96px;
+  background: #dcebed;
+
+  &.is-admin {
+    background: #f3e6d7;
+  }
+}
+
+.set-avatar {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 50%);
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #a9ced6;
+  box-shadow: 0 0 0 4px @paper-surface;
+  color: #234f59;
+  font-size: 26px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.adm {
+    background: #e6c292;
+    color: #7a4a16;
+  }
+}
+
+.set-profile-body {
+  padding: 50px 22px 22px;
+  text-align: center;
+}
+
+.set-profile-name {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: @ink;
+  word-break: break-all;
+}
+
+.set-profile-role {
+  margin-top: 8px;
+}
+
+.set-profile-kv {
+  margin-top: 20px;
+  padding-top: 8px;
+  border-top: 1px solid @line;
+  text-align: left;
+}
+
+.set-pkv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  font-size: 12.5px;
+}
+
+.set-pkv-k {
+  color: @ink-2;
+}
+
+.set-pkv-v {
+  color: @ink;
+  font-weight: 500;
+  text-align: right;
+}
+
+// ---------- 右栏：主设置卡 ----------
+.set-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.card.set-card {
+  padding: 24px;
+}
+
+.set-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+
+  > .btn {
+    flex: none;
+    height: 36px;
+    padding: 0 16px;
+  }
+}
+
+.set-card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: @ink;
+}
+
+.set-card-sub {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: @ink-2;
+}
+
+.set-card-badge {
+  flex: none;
+  margin-top: 2px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: @bg-soft;
+  color: @ink-2;
+  font-size: 12px;
+}
+
+// ---------- 专业偏好 ----------
+.set-major-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.set-major-pick {
+  flex: 1;
+  min-width: 0;
+  max-width: 400px;
+}
+
+.set-field-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: @ink-2;
+}
+
+.set-major-select {
+  display: flex;
+  width: 100%;
+
+  .sel-btn {
+    flex: 1;
+    justify-content: space-between;
+    height: 38px;
+    padding: 0 13px;
+    font-size: 13px;
+    color: @ink;
+  }
+}
+
+.set-major-btns {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.set-major-btns .btn {
+  height: 38px;
+  padding: 0 18px;
+}
+
+.set-primary-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+
+  &:hover {
+    background: @primary;
+  }
+}
+
+.set-btn-line {
+  height: 38px;
+  padding: 0 15px;
+  border: none;
+  border-radius: @radius-btn;
+  background: @paper-surface;
+  box-shadow: inset 0 0 0 1px @paper-control-border;
+  color: @ink-2;
+  font-family: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    box-shadow 0.15s;
+
+  &:hover {
+    color: @primary;
+    box-shadow: inset 0 0 0 1px @primary;
+  }
+}
+
+.set-dirty-hint {
+  margin-top: 12px;
+  font-size: 12px;
+  color: @lv3-ink;
+}
+
+// ---------- 账号安全：两块内嵌浅底摘要 ----------
+.set-safe-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.set-safe-box {
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: @paper-soft;
+}
+
+.set-safe-k {
+  font-size: 12px;
+  color: @ink-2;
+}
+
+.set-safe-v {
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  color: @ink;
+}
+
+.set-safe-mask {
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: 2px;
+}
+
+.set-safe-d {
+  margin-top: 8px;
+  font-size: 12px;
+  color: @ink-3;
+}
+
+// ============================================================
+// 统一修改弹窗
+// ============================================================
+.set-modal {
+  .ant-modal-content {
+    padding: 24px 24px 20px;
+    border-radius: @radius-card;
+    background: @paper-surface;
+  }
+
+  .ant-modal-header {
+    margin-bottom: 10px;
+  }
+
+  .ant-modal-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: @ink;
+  }
+
+  .ant-modal-footer {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid @line;
+
+    .ant-btn {
+      height: 36px;
+      padding: 0 18px;
+      border-radius: @radius-btn;
+      font-size: 13px;
+      box-shadow: none;
+    }
+
+    .ant-btn-default {
+      border-color: @paper-control-border;
+      color: @ink-2;
+
+      &:hover {
+        border-color: @primary;
+        color: @primary;
+      }
+    }
+  }
+
+  .ant-form-item-label > label {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: @ink-2;
+    height: auto;
+  }
+
+  .ant-form-item-label {
+    padding-bottom: 6px;
+  }
+
+  .ant-input,
+  .ant-input-affix-wrapper {
+    font-size: 13px;
+    border-radius: @radius-btn;
+    border-color: @paper-control-border;
+    background: @paper-control;
+  }
+
+  .ant-input-affix-wrapper {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+
+  .ant-form-item-explain-error {
+    font-size: 12px;
+  }
+
+  .ant-form-item-extra {
+    margin-top: 6px;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: @ink-3;
+  }
+}
+
+.am-intro {
+  margin: 0 0 18px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: @ink-2;
+}
+
+.am-form > .ant-form-item:last-of-type {
+  margin-bottom: 0;
+}
+
+.am-pwd-box {
+  margin: 2px 0 18px;
+  padding: 14px 14px 0;
+  border-radius: 10px;
+  background: @paper-soft;
+}
+
+.am-pwd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: @ink;
+}
+
+.am-optional {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: @primary-soft-2;
+  color: @primary-ink;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.am-pwd-box .ant-form-item {
+  margin-bottom: 13px;
+}
+
+.am-pwd-box .am-item-last {
+  margin-bottom: 14px;
+}
+
+.am-pwd-tip {
+  margin: 0 0 14px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: @lv3-bg;
+  color: @lv3-ink;
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+// ============================================================
+// 窄屏
+// ============================================================
+@media (max-width: 960px) {
+  .set-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .set-profile {
+    max-width: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .set-major-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .set-major-pick {
+    max-width: none;
+  }
+
+  .set-major-btns {
+    justify-content: flex-end;
+  }
+
+  .set-card-head {
+    flex-direction: column;
+  }
+
+  .set-safe-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

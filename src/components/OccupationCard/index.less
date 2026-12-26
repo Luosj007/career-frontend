@@ -1,0 +1,130 @@
+@import '../../assets/css/variables.less';
+
+/**
+ * 职业卡
+ *
+ * 外层复用全局 .card（白底 / 圆角 16 / 极淡阴影 / hover 抬升），
+ * 这里只管卡片内部的三行：标题行、元信息、相关度。
+ * 四档配色由组件通过 CSS 变量注入，样式侧不用重复写四组色值。
+ */
+
+.ocard {
+  // 默认（无档位）用最弱的中性色，实际都会命中下面的 is-lvN
+  --lv-color: @lv4-dot;
+  --lv-bg: @lv4-bg;
+  --lv-ink: @lv4-ink;
+
+  &.card {
+    padding: 16px 18px 17px;
+    border-top: 2px solid var(--lv-color);
+  }
+
+  &.card.hover:hover {
+    border-top-color: var(--lv-color);
+  }
+
+  // 四档配色统一走 CSS 变量，圆点 / 标签 / 进度条各自动取用
+  &.is-lv1 {
+    --lv-color: @lv1-dot;
+    --lv-bg: @lv1-bg;
+    --lv-ink: @lv1-ink;
+  }
+
+  &.is-lv2 {
+    --lv-color: @lv2-dot;
+    --lv-bg: @lv2-bg;
+    --lv-ink: @lv2-ink;
+  }
+
+  &.is-lv3 {
+    --lv-color: @lv3-dot;
+    --lv-bg: @lv3-bg;
+    --lv-ink: @lv3-ink;
+  }
+
+  &.is-lv4 {
+    --lv-color: @lv4-dot;
+    --lv-bg: @lv4-bg;
+    --lv-ink: @lv4-ink;
+  }
+
+  &-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &-dot {
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--lv-color);
+  }
+
+  &-name {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &-tag {
+    flex: none;
+    margin-left: auto;
+    padding: 2px 8px;
+    border-radius: @radius-tag;
+    background: var(--lv-bg);
+    color: var(--lv-ink);
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  &-meta {
+    margin-top: 7px;
+    font-size: 12px;
+    color: @ink-3;
+
+    b {
+      font-weight: 400;
+      color: @ink-2;
+    }
+  }
+
+  &-rel {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 15px;
+
+    .v {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+    }
+
+    .u {
+      font-size: 11px;
+      color: @ink-3;
+    }
+  }
+
+  &-track {
+    flex: 1;
+    height: 3px;
+    align-self: center;
+    margin-left: 4px;
+    border-radius: 2px;
+    overflow: hidden;
+    background: @paper-track;
+
+    i {
+      display: block;
+      height: 100%;
+      border-radius: 2px;
+      background: var(--lv-color);
+    }
+  }
+}

@@ -1,0 +1,61 @@
+@import '../../assets/css/variables.less';
+
+/**
+ * 分页条：整体右对齐，和表格 / 卡片区的右边界对齐。
+ */
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 12.5px;
+  color: @ink-3;
+}
+
+.pg-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pg {
+  height: 28px;
+  min-width: 28px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  font-family: inherit;
+  font-size: 12.5px;
+  color: @ink-2;
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background 0.15s,
+    border-color 0.15s;
+
+  &:hover:not(:disabled) {
+    color: @primary;
+    background: @paper-soft;
+  }
+
+  &:disabled {
+    color: @ink-4;
+    cursor: not-allowed;
+  }
+
+  &.on {
+    border-color: @primary-border;
+    background: @primary-soft;
+    color: @primary-ink;
+    font-weight: 500;
+  }
+}
+
+.pg-gap {
+  padding: 0 2px;
+  color: @ink-4;
+}
