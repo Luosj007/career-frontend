@@ -163,13 +163,14 @@ export default function AppLayout() {
     navigate('/login', { replace: true })
   }
 
-  /** 当前选中项：取匹配最长的 key，避免 /occupations 把 /occupations/3 也判成同级 */
-  const navItems = nav.flatMap((g) => g.items)
-  const activeKey = navItems
+  /** 面包屑用全量菜单（学生 + 管理）：管理员点进学生端页面时也能找到上级名称 */
+  const allNavItems = [...STUDENT_NAV, ...ADMIN_NAV].flatMap((g) => g.items)
+  /** 当前匹配项：取匹配最长的 key，避免 /occupations 把 /occupations/3 也判成同级 */
+  const activeKey = allNavItems
     .map((i) => i.key)
     .filter((k) => (k === '/' ? location.pathname === '/' : location.pathname.startsWith(k)))
     .sort((a, b) => b.length - a.length)[0]
-  const activeLabel = navItems.find((i) => i.key === activeKey)?.label
+  const activeLabel = allNavItems.find((i) => i.key === activeKey)?.label
   /** 详情页比菜单 key 多一段路径，例如 /occupations/3 的上一级是 /occupations */
   const isDetail = !!activeKey && location.pathname.startsWith(`${activeKey}/`)
 

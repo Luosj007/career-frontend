@@ -77,17 +77,6 @@ export default function OccupationDetailPage() {
 
   return (
     <div>
-      <div className="crumb">
-        <span className="crumb-link" onClick={() => navigate('/')}>
-          首页
-        </span>{' '}
-        /{' '}
-        <span className="crumb-link" onClick={() => navigate('/occupations')}>
-          职业库
-        </span>{' '}
-        / <b>{data.name}</b>
-      </div>
-
       <div className="od-layout">
         {/* ---------- 左栏 ---------- */}
         <div className="od-main">

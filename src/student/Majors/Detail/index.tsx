@@ -84,17 +84,6 @@ export default function MajorDetailPage() {
 
   return (
     <div>
-      <div className="crumb">
-        <span className="crumb-link" onClick={() => navigate('/')}>
-          首页
-        </span>{' '}
-        /{' '}
-        <span className="crumb-link" onClick={() => navigate('/majors')}>
-          专业库
-        </span>{' '}
-        / <b>{major.name}</b>
-      </div>
-
       {/* ---------- 专业概览 ---------- */}
       <div className="hero">
         <div className="left">
