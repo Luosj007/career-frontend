@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { Empty, Spin } from 'antd'
 import { useNavigate, useParams } from 'react-router-dom'
 import { getMajorDetail, getMajorOccupations } from '../../../api/major'
 import { openSubmit } from '../../../api/submission'
 import type { MajorDetail, MajorRecommend, MatchLevel, OccupationItem } from '../../../api/types'
 import OccupationCard from '../../../components/OccupationCard'
+import { TopbarTitleContext } from '../../../layouts/topbarTitle'
 import { LEVEL_ORDER } from '../../../utils/constant'
 import './index.less'
 
@@ -25,6 +26,7 @@ export default function MajorDetailPage() {
   const { id } = useParams()
   const majorId = Number(id)
   const navigate = useNavigate()
+  const setTopbarTitle = useContext(TopbarTitleContext)
 
   const [major, setMajor] = useState<MajorDetail | null>(null)
   const [rec, setRec] = useState<MajorRecommend | null>(null)
@@ -40,6 +42,7 @@ export default function MajorDetailPage() {
         if (!isAlive) return
         setMajor(detail)
         setRec(recommend)
+        setTopbarTitle(detail.name)
       })
       .catch(() => {
         // 404 由 request 统一提示，这里只切到空态
@@ -51,7 +54,7 @@ export default function MajorDetailPage() {
     return () => {
       isAlive = false
     }
-  }, [majorId])
+  }, [majorId, setTopbarTitle])
 
   if (isLoading) {
     return (

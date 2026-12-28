@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { App as AntdApp, Empty, Spin } from 'antd'
 import dayjs from 'dayjs'
 import { useNavigate, useParams } from 'react-router-dom'
@@ -8,8 +8,9 @@ import type { SubmissionRow } from '../../../api/types'
 import Table from '../../../components/Table'
 import PageHeader from '../../../components/PageHeader'
 import { useNameMaps } from '../../../hooks/useNameMaps'
+import { TopbarTitleContext } from '../../../layouts/topbarTitle'
 import { SUBMIT_TYPE_TEXT } from '../../../utils/constant'
-import { nameOf, submissionFields, type NameMaps } from '../../../utils/submission'
+import { nameOf, submissionFields, submissionSummary, type NameMaps } from '../../../utils/submission'
 import './index.less'
 
 /**
@@ -27,6 +28,7 @@ export default function ReviewDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
   const { message } = AntdApp.useApp()
+  const setTopbarTitle = useContext(TopbarTitleContext)
 
   const [row, setRow] = useState<SubmissionRow | null>(null)
   const { maps } = useNameMaps()
@@ -50,6 +52,11 @@ export default function ReviewDetail() {
       isAlive = false
     }
   }, [id])
+
+  // 顶栏面包屑二级显示提交摘要（如新增的专业/职业名），依赖 maps 以便关联类提交翻成名称
+  useEffect(() => {
+    if (row) setTopbarTitle(submissionSummary(row, maps))
+  }, [row, maps, setTopbarTitle])
 
   const back = () => navigate('/admin/reviews')
 

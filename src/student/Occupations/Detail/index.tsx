@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { Empty, Spin } from 'antd'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { getOccupationDetail } from '../../../api/occupation'
 import type { DetailSkill, OccupationDetail } from '../../../api/types'
+import { TopbarTitleContext } from '../../../layouts/topbarTitle'
 import { BARRIER_TEXT, MATCH_LEVEL_CLS, SOURCE_META } from '../../../utils/constant'
 import './index.less'
 
@@ -20,6 +21,7 @@ export default function OccupationDetailPage() {
   const [params] = useSearchParams()
   const fromMajorId = params.get('majorId')
   const navigate = useNavigate()
+  const setTopbarTitle = useContext(TopbarTitleContext)
 
   const [data, setData] = useState<OccupationDetail | null>(null)
   const [isLoading, setIsLoading] = useState(true)
@@ -31,7 +33,9 @@ export default function OccupationDetailPage() {
     setIsNotFound(false)
     getOccupationDetail(occupationId)
       .then((d) => {
-        if (isAlive) setData(d)
+        if (!isAlive) return
+        setData(d)
+        setTopbarTitle(d.name)
       })
       .catch(() => {
         if (isAlive) setIsNotFound(true)
@@ -42,7 +46,7 @@ export default function OccupationDetailPage() {
     return () => {
       isAlive = false
     }
-  }, [occupationId])
+  }, [occupationId, setTopbarTitle])
 
   if (isLoading) {
     return (

@@ -1,3 +1,17 @@
+import type { ComponentType } from 'react'
+import {
+  ApartmentOutlined,
+  AuditOutlined,
+  DashboardOutlined,
+  DisconnectOutlined,
+  FileTextOutlined,
+  HistoryOutlined,
+  HomeOutlined,
+  IdcardOutlined,
+  ReadOutlined,
+  SettingOutlined,
+  ThunderboltOutlined
+} from '@ant-design/icons'
 import type {
   AuditAction,
   Barrier,
@@ -234,9 +248,14 @@ export const DAYS_OPTIONS: SelectOption[] = [
 // ============================================================
 // 八、侧栏菜单
 // ============================================================
+/** 侧栏折叠状态存 localStorage：刷新后保持收起/展开 */
+export const SIDE_COLLAPSED_KEY = 'sideCollapsed'
+
 export interface NavItem {
   key: string
   label: string
+  /** 侧栏菜单图标；侧栏收起后只显示图标 */
+  icon?: ComponentType<{ className?: string }>
   badge?: number
 }
 
@@ -250,17 +269,17 @@ export const STUDENT_NAV: NavGroup[] = [
   {
     title: '浏览',
     items: [
-      { key: '/', label: '首页' },
-      { key: '/majors', label: '专业库' },
-      { key: '/occupations', label: '职业库' },
-      { key: '/skills', label: '技能库' }
+      { key: '/', label: '首页', icon: HomeOutlined },
+      { key: '/majors', label: '专业库', icon: ReadOutlined },
+      { key: '/occupations', label: '职业库', icon: IdcardOutlined },
+      { key: '/skills', label: '技能库', icon: ThunderboltOutlined }
     ]
   },
   {
     title: '我的',
     items: [
-      { key: '/submissions', label: '我的提交' },
-      { key: '/settings', label: '个人设置' }
+      { key: '/submissions', label: '我的提交', icon: FileTextOutlined },
+      { key: '/settings', label: '个人设置', icon: SettingOutlined }
     ]
   }
 ]
@@ -271,33 +290,33 @@ export const ADMIN_NAV: NavGroup[] = [
     title: '浏览',
     items: [
       // 学生的首页（当前专业 + 对口职业），管理员也要能随时切过去看效果
-      { key: '/', label: '首页' },
-      { key: '/admin', label: '数据总览' }
+      { key: '/', label: '首页', icon: HomeOutlined },
+      { key: '/admin', label: '数据总览', icon: DashboardOutlined }
     ]
   },
   {
     title: '审核',
     items: [
-      { key: '/admin/reviews', label: '审核队列' },
-      { key: '/admin/logs', label: '审核日志' }
+      { key: '/admin/reviews', label: '审核队列', icon: AuditOutlined },
+      { key: '/admin/logs', label: '审核日志', icon: HistoryOutlined }
     ]
   },
   {
     title: '数据维护',
     items: [
-      { key: '/admin/majors', label: '专业管理' },
-      { key: '/admin/occupations', label: '职业管理' },
-      { key: '/admin/skills', label: '技能管理' },
-      { key: '/admin/links', label: '关联管理' },
-      { key: '/admin/orphans', label: '未关联职业' }
+      { key: '/admin/majors', label: '专业管理', icon: ReadOutlined },
+      { key: '/admin/occupations', label: '职业管理', icon: IdcardOutlined },
+      { key: '/admin/skills', label: '技能管理', icon: ThunderboltOutlined },
+      { key: '/admin/links', label: '关联管理', icon: ApartmentOutlined },
+      { key: '/admin/orphans', label: '未关联职业', icon: DisconnectOutlined }
     ]
   },
   {
     // 与学生端同一套页面：管理员也会提交补充、也可能想改自己的专业视角
     title: '我的',
     items: [
-      { key: '/submissions', label: '我的提交' },
-      { key: '/settings', label: '个人设置' }
+      { key: '/submissions', label: '我的提交', icon: FileTextOutlined },
+      { key: '/settings', label: '个人设置', icon: SettingOutlined }
     ]
   }
 ]

@@ -25,6 +25,9 @@
   padding: 0 10px 12px;
   background: @rail;
   color: @rail-ink;
+  transition:
+    width 0.18s ease,
+    padding 0.18s ease;
 
   .side-brand {
     flex: none;
@@ -78,6 +81,7 @@
     position: relative;
     display: flex;
     align-items: center;
+    gap: 9px;
     padding: 9px 12px;
     margin-bottom: 1px;
     border-radius: @radius-menu;
@@ -88,6 +92,21 @@
       background 0.15s,
       color 0.15s;
 
+    .ico {
+      flex: none;
+      font-size: 15px;
+      line-height: 1;
+      opacity: 0.85;
+    }
+
+    .lbl {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
     &:hover {
       background: @rail-hover;
       color: @rail-strong;
@@ -97,6 +116,10 @@
       background: @rail-active;
       color: #fff;
       font-weight: 500;
+
+      .ico {
+        opacity: 1;
+      }
 
       &::before {
         content: '';
@@ -109,6 +132,78 @@
         background: @accent-line;
         transform: translateY(-50%);
       }
+    }
+  }
+
+  // 收起：64 宽只留图标，文字隐去、分组标题变成分隔线、角标缩成红点
+  &.collapsed {
+    width: @sider-collapsed-w;
+    padding-left: 8px;
+    padding-right: 8px;
+
+    .side-brand {
+      justify-content: center;
+      padding: 0;
+
+      .brand-logo {
+        letter-spacing: 0;
+
+        span {
+          display: none;
+        }
+      }
+
+      .badge {
+        display: none;
+      }
+    }
+
+    .side-nav > div:first-child .grp {
+      display: none;
+    }
+
+    .grp {
+      height: 1px;
+      margin: 10px 6px;
+      padding: 0;
+      overflow: hidden;
+      background: @rail-line;
+      color: transparent;
+      font-size: 0;
+    }
+
+    .nav {
+      justify-content: center;
+      gap: 0;
+      padding-left: 0;
+      padding-right: 0;
+
+      .lbl {
+        display: none;
+      }
+
+      .ico {
+        font-size: 17px;
+        opacity: 1;
+      }
+
+      .nav-badge {
+        position: absolute;
+        top: 5px;
+        right: 7px;
+        width: 8px;
+        min-width: 8px;
+        height: 8px;
+        padding: 0;
+        margin: 0;
+        font-size: 0;
+      }
+    }
+
+    .side-cta {
+      padding: 13px 0;
+      font-size: 24px;
+      line-height: 1;
     }
   }
 
@@ -157,22 +252,66 @@
   position: relative;
   z-index: 3;
 
+  // 侧栏收起 / 展开按钮
+  .side-toggle {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: @ink-2;
+    font-size: 16px;
+    cursor: pointer;
+    transition:
+      background 0.15s,
+      color 0.15s;
+
+    &:hover {
+      background: @bg-hover;
+      color: @ink;
+    }
+  }
+
   .top-logo {
     display: none;
   }
 
-  .search {
-    width: 320px;
-    padding: 8px 12px;
-    border-radius: 7px;
-    background: @paper-inset;
-    font-size: 13px;
-    color: @ink-3;
-    cursor: pointer;
-    transition: background 0.15s;
+  // 面包屑：首页 / 当前菜单 / 详情名称，前面的层级可点返回
+  .crumbs {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    font-size: 14px;
 
-    &:hover {
-      background: #e9e4d9;
+    span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .link {
+      color: @ink-3;
+      cursor: pointer;
+      transition: color 0.15s;
+
+      &:hover {
+        color: @ink;
+      }
+    }
+
+    .sep {
+      color: @ink-4;
+    }
+
+    .cur {
+      color: @ink;
+      font-weight: 500;
     }
   }
 
@@ -268,7 +407,8 @@
     display: none;
   }
 
-  .top .search {
+  // 窄屏侧栏整体隐藏，折叠按钮无意义
+  .top .side-toggle {
     display: none;
   }
 
